@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/providers";
-import { AuthGuard } from "@/components/auth-guard";
 import { productApi, type Product } from "@/lib/api";
 import { ProductForm } from "@/components/product-form";
 import { Button } from "@/components/ui/button";
@@ -17,6 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { AppLayout } from "@/components/app-layout";
 
 export default function EditClient({ id }: { id: number }) {
   const { signOut } = useAuth();
@@ -51,12 +51,14 @@ export default function EditClient({ id }: { id: number }) {
   };
 
   return (
-    <AuthGuard>
-      <div className="max-w-2xl mx-auto p-6 space-y-4">
+    <AppLayout>
+      <div className="p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold">Ubah Produk</h1>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => signOut()}>Keluar</Button>
+            <Button variant="outline" onClick={() => signOut()}>
+              Keluar
+            </Button>
             <Button asChild>
               <a href="/products">Kembali ke Daftar</a>
             </Button>
@@ -69,10 +71,14 @@ export default function EditClient({ id }: { id: number }) {
           </div>
         ) : !product ? null : (
           <>
-            <ProductForm mode="edit" product={product} onSuccess={() => router.push("/products")} />
+            <ProductForm
+              mode="edit"
+              product={product}
+              onSuccess={() => router.push("/products")}
+            />
 
             <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-              <DialogContent>
+              <DialogContent className="bg-card border-border">
                 <DialogHeader>
                   <DialogTitle>Hapus produk?</DialogTitle>
                   <DialogDescription>
@@ -96,6 +102,6 @@ export default function EditClient({ id }: { id: number }) {
           </>
         )}
       </div>
-    </AuthGuard>
+    </AppLayout>
   );
 }

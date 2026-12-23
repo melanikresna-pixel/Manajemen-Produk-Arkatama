@@ -38,3 +38,6 @@ export function logout() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 }
+
+/** Alias kompatibel dengan pemakaian di seluruh aplikasi. */
+export const signOut = logout;
