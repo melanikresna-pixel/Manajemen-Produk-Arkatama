@@ -2,15 +2,6 @@
 
 Aplikasi manajemen produk sederhana untuk skill test Front End Developer (magang). Dibangun dengan **Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui**, berjalan sebagai **PWA** dan **SPA**, serta mengonsumsi API publik [DummyJSON](https://dummyjson.com).
 
-## Fitur
-
-- 🔐 **Login** — autentikasi via `POST /auth/login`, token disimpan di `localStorage`, validasi username/password wajib diisi, redirect ke dashboard, halaman tetap terproteksi setelah refresh.
-- 🏠 **Dashboard** — total produk, produk terbaru, tombol ke manajemen produk.
-- 📦 **CRUD Produk** — daftar produk, pencarian, paginasi, tambah (preview gambar opsional), ubah, hapus dengan konfirmasi.
-- ⚠️ **Error handling** — toast notifikasi saat gagal login, memuat, menyimpan, atau menghapus.
-- 🎨 **UI** — Tailwind CSS + shadcn/ui, bersih dan modern.
-- 📱 **PWA** — `manifest.json` dan service worker, dapat dipasang (install) di browser.
-
 ## Akun Demo (DummyJSON)
 
 Gunakan salah satu akun berikut untuk login:
