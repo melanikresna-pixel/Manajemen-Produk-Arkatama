@@ -75,12 +75,24 @@ export const productApi = {
 };
 
 export const authApi = {
-  login: (username: string, password: string) =>
-    request<AuthUser>(
+  login: async (username: string, password: string) => {
+    const res = await request<{
+      id: number;
+      username: string;
+      email: string;
+      accessToken: string;
+    }>(
       `${BASE_URL}/auth/login`,
       {
         method: "POST",
         body: JSON.stringify({ username, password }),
       }
-    ),
+    );
+    return {
+      id: res.id,
+      username: res.username,
+      email: res.email,
+      token: res.accessToken,
+    } as AuthUser;
+  },
 };
